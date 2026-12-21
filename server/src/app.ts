@@ -10,12 +10,8 @@ import libraryRoutes from './routes/library'
 const app = express()
 app.use(
   cors({
-    origin: [
-      'https://CZhengJie.gitee.io',
-      'http://localhost:5173',
-      'http://localhost:5174',
-      'http://127.0.0.1:5173',
-    ],
+    origin: true,
+    credentials: true,
   })
 )
 app.use(express.json())
