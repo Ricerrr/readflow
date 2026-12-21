@@ -1,0 +1,28 @@
+import axios from 'axios'
+import { useUserStore } from '../stores/user'
+
+export const API_BASE =
+  import.meta.env.VITE_API_BASE ||
+  (import.meta.env.PROD ? 'https://readflow.zeabur.app' : '/api')
+
+export const api = axios.create({
+  baseURL: API_BASE,
+  timeout: 5000,
+})
+
+api.interceptors.request.use((config) => {
+  const token = useUserStore().token
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})
+
+api.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    if (err.response?.status === 401) {
+      useUserStore().logout()
+      if (location.pathname !== '/login') location.href = '/login'
+    }
+    return Promise.reject(err)
+  }
+)

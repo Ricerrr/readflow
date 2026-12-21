@@ -1,0 +1,5 @@
+{
+  "entry": "src/index.ts",
+  "buildCommand": "npm install",
+  "startCommand": "npx tsx src/index.ts"
+}
