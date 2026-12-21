@@ -7,7 +7,7 @@ export const API_BASE =
 
 export const api = axios.create({
   baseURL: API_BASE,
-  timeout: 5000,
+  timeout: 15000,  // Render 免费实例唤醒需要 5~10 秒
 })
 
 api.interceptors.request.use((config) => {
