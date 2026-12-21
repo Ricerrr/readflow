@@ -3,7 +3,7 @@ import { useUserStore } from '../stores/user'
 
 export const API_BASE =
   import.meta.env.VITE_API_BASE ||
-  (import.meta.env.PROD ? 'https://readflow-i9k9.onrender.com' : '/api')
+  (import.meta.env.PROD ? 'https://readflow-i9k9.onrender.com/api' : '/api')
 
 export const api = axios.create({
   baseURL: API_BASE,
