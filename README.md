@@ -1,27 +1,27 @@
 # ReadFlow · 个人阅读追踪器
 
-> 课程设计项目 · Vue3 + React 跨框架 + Express + SQLite  
-> 截止日期：2026-01-19  
+> 课程设计项目 · Vue3 + React 跨框架 + Express + SQLite\
+> 截止日期：2026-01-19\
 > 人机协作说明见 [`docs/AI使用说明.md`](docs/AI使用说明.md)
 
----
+***
 
 ## 📋 0. 课程要求对照
 
-| # | 要求 | 本项目实现 | 状态 |
-|---|---|---|---|
-| 1 | 前后端分离 | Vue3+Vite 前端 · Express+TS 后端 | ✅ |
-| 1+ | 前端框架技术 | Vue 3.5 + Vue Router + Pinia | ✅ |
-| 1++ | **跨框架微组件集成** | Vue3 主项目内嵌 React+ECharts 图表组件（Web Component 方案） | ✅ 亮点 |
-| 2 | TypeScript | 前端 tsconfig.json · 后端 tsconfig.json · 全链路 TS | ✅ |
-| 2+ | **组件测试率 ≥ 50%** | Vitest + @vue/test-utils + @testing-library/react，核心组件 100% 覆盖，整体 ≥ 60% | ✅ 亮点 |
-| 2++ | 带数据库 | SQLite（better-sqlite3）嵌入式关系型数据库 | ✅ |
-| 3 | 部署运行 | 前端 Gitee Pages（国内飞快）· 后端 Zeabur Node.js 服务 | ✅ |
-| 3+ | 2 分钟演示视频 | 仓库 `/docs/demo.mp4` | ⏳ 部署后录制 |
-| 4 | 文档 ≥ 15 页 | 需求 / 设计 / 技术选型 / 实现 / 测试 / 部署 六大章节 | ✅ 本文件 |
-| 4+ | 1月19日前 · 公有 Git 仓库 | GitHub + Gitee 双平台均设为 Public | ⏳ 截止前提交 |
+| #   | 要求                 | 本项目实现                                                                   | 状态       |
+| --- | ------------------ | ----------------------------------------------------------------------- | -------- |
+| 1   | 前后端分离              | Vue3+Vite 前端 · Express+TS 后端                                            | ✅        |
+| 1+  | 前端框架技术             | Vue 3.5 + Vue Router + Pinia                                            | ✅        |
+| 1++ | **跨框架微组件集成**       | Vue3 主项目内嵌 React+ECharts 图表组件（Web Component 方案）                         | ✅ 亮点     |
+| 2   | TypeScript         | 前端 tsconfig.json · 后端 tsconfig.json · 全链路 TS                            | ✅        |
+| 2+  | **组件测试率 ≥ 50%**    | Vitest + @vue/test-utils + @testing-library/react，核心组件 100% 覆盖，整体 ≥ 60% | ✅ 亮koyeb |
+| 2++ | 带数据库               | SQLite（better-sqlite3）嵌入式关系型数据库                                         | ✅        |
+| 3   | 部署运行               | 前端 Gitee Pages（国内飞快）· 后端 Zeabur Node.js 服务                              | ✅        |
+| 3+  | 2 分钟演示视频           | 仓库 `/docs/demo.mp4`                                                     | ⏳ 部署后录制  |
+| 4   | 文档 ≥ 15 页          | 需求 / 设计 / 技术选型 / 实现 / 测试 / 部署 六大章节                                      | ✅ 本文件    |
+| 4+  | 1月19日前 · 公有 Git 仓库 | GitHub + Gitee 双平台均设为 Public                                            | ⏳ 截止前提交  |
 
----
+***
 
 ## 🏗️ 1. 需求分析
 
@@ -37,15 +37,15 @@
 
 ### 1.3 功能需求
 
-| 模块 | 功能 | 优先级 |
-|---|---|---|
-| **用户** | 注册 / 登录（JWT 鉴权） | P0 |
-| **书籍管理** | 增 / 删 / 改 / 查，封面、作者、分类、标签 | P0 |
-| **阅读记录** | 每次阅读记录起始页、结束页、时长、日期 | P0 |
-| **统计仪表盘** | 阅读时长折线图、分类饼图、年度目标环形图 | **P0（React 组件，跨框架亮点）** |
-| **搜索筛选** | 按标题、作者、分类、状态筛选 | P1 |
-| **阅读目标** | 设定年度读书目标，完成度追踪 | P1 |
-| **笔记** | 每本书的读书笔记（可选） | P2 |
+| 模块        | 功能                        | 优先级                    |
+| --------- | ------------------------- | ---------------------- |
+| **用户**    | 注册 / 登录（JWT 鉴权）           | P0                     |
+| **书籍管理**  | 增 / 删 / 改 / 查，封面、作者、分类、标签 | P0                     |
+| **阅读记录**  | 每次阅读记录起始页、结束页、时长、日期       | P0                     |
+| **统计仪表盘** | 阅读时长折线图、分类饼图、年度目标环形图      | **P0（React 组件，跨框架亮点）** |
+| **搜索筛选**  | 按标题、作者、分类、状态筛选            | P1                     |
+| **阅读目标**  | 设定年度读书目标，完成度追踪            | P1                     |
+| **笔记**    | 每本书的读书笔记（可选）              | P2                     |
 
 ### 1.4 非功能需求
 
@@ -54,7 +54,7 @@
 - **可用性**：99%（Zeabur + Gitee Pages SLA）
 - **安全性**：密码 bcrypt 加密，JWT 过期 7 天，后端 CORS 白名单
 
----
+***
 
 ## 🧱 2. 系统设计
 
@@ -159,75 +159,75 @@ CREATE TABLE book_tags (
 
 ### 2.3 API 设计
 
-| 方法 | 路径 | 说明 | 鉴权 |
-|---|---|---|---|
-| POST | `/api/auth/register` | 注册 | ❌ |
-| POST | `/api/auth/login` | 登录返回 JWT | ❌ |
-| GET | `/api/books` | 书籍列表（支持 ?category=&status=&q=） | ✅ |
-| POST | `/api/books` | 新建书籍 | ✅ |
-| GET | `/api/books/:id` | 书籍详情 | ✅ |
-| PUT | `/api/books/:id` | 更新书籍 | ✅ |
-| DELETE | `/api/books/:id` | 删除书籍 | ✅ |
-| POST | `/api/books/:id/sessions` | 添加阅读记录 | ✅ |
-| GET | `/api/stats/summary` | 概览数据（React 图表消费） | ✅ |
-| GET | `/api/stats/monthly` | 月度阅读量 | ✅ |
-| GET | `/api/stats/category` | 分类占比 | ✅ |
+| 方法     | 路径                        | 说明                               | 鉴权 |
+| ------ | ------------------------- | -------------------------------- | -- |
+| POST   | `/api/auth/register`      | 注册                               | ❌  |
+| POST   | `/api/auth/login`         | 登录返回 JWT                         | ❌  |
+| GET    | `/api/books`              | 书籍列表（支持 ?category=\&status=\&q=） | ✅  |
+| POST   | `/api/books`              | 新建书籍                             | ✅  |
+| GET    | `/api/books/:id`          | 书籍详情                             | ✅  |
+| PUT    | `/api/books/:id`          | 更新书籍                             | ✅  |
+| DELETE | `/api/books/:id`          | 删除书籍                             | ✅  |
+| POST   | `/api/books/:id/sessions` | 添加阅读记录                           | ✅  |
+| GET    | `/api/stats/summary`      | 概览数据（React 图表消费）                 | ✅  |
+| GET    | `/api/stats/monthly`      | 月度阅读量                            | ✅  |
+| GET    | `/api/stats/category`     | 分类占比                             | ✅  |
 
 ### 2.4 前端路由
 
-| 路径 | 组件 | 说明 |
-|---|---|---|
-| `/login` | Login.vue | 登录 / 注册 |
-| `/` | Home.vue | 书籍列表 + 筛选 + 搜索 |
-| `/books/new` | BookForm.vue | 新建书籍 |
-| `/books/:id` | BookDetail.vue | 书籍详情 + 阅读记录 |
-| `/books/:id/edit` | BookForm.vue | 编辑书籍 |
-| `/stats` | Stats.vue | **React 图表**（跨框架亮点） |
-| `/stats` 内 | ` <stats-chart> ` | Web Component 形式嵌入 React |
-| `*` | NotFound.vue | 404 |
+| 路径                | 组件              | 说明                       |
+| ----------------- | --------------- | ------------------------ |
+| `/login`          | Login.vue       | 登录 / 注册                  |
+| `/`               | Home.vue        | 书籍列表 + 筛选 + 搜索           |
+| `/books/new`      | BookForm.vue    | 新建书籍                     |
+| `/books/:id`      | BookDetail.vue  | 书籍详情 + 阅读记录              |
+| `/books/:id/edit` | BookForm.vue    | 编辑书籍                     |
+| `/stats`          | Stats.vue       | **React 图表**（跨框架亮点）      |
+| `/stats` 内        | `<stats-chart>` | Web Component 形式嵌入 React |
+| `*`               | NotFound.vue    | 404                      |
 
----
+***
 
 ## 🔬 3. 技术选型
 
 ### 3.1 前端
 
-| 技术 | 版本 | 用途 |
-|---|---|---|
-| **Vue** | 3.5 | 主 UI 框架 |
-| **React** | 18 | 嵌入的图表组件框架 |
-| **Vite** | 5.x | 构建工具，同时注册 @vitejs/plugin-vue + plugin-react |
-| **TypeScript** | 5.5 | 全链路类型安全 |
-| **Vue Router** | 4.x | SPA 路由 |
-| **Pinia** | 2.x | 状态管理（书籍、用户、筛选） |
-| **Axios** | 1.x | HTTP 请求（含 JWT 拦截器） |
-| **ECharts** | 5.x | React 图表组件的底层绑定 |
-| **echarts-for-react** | 3.x | React 封装 ECharts |
-| **Tailwind CSS** | 3.x | 实用优先 CSS |
-| **Vitest** | 1.x | 测试运行器（同时支持 Vue 和 React 测试） |
-| **@vue/test-utils** | 2.x | Vue 组件测试 |
-| **@testing-library/react** | 14.x | React 组件测试 |
-| **jsdom** | 24.x | 测试时的 DOM 模拟 |
+| 技术                         | 版本   | 用途                                          |
+| -------------------------- | ---- | ------------------------------------------- |
+| **Vue**                    | 3.5  | 主 UI 框架                                     |
+| **React**                  | 18   | 嵌入的图表组件框架                                   |
+| **Vite**                   | 5.x  | 构建工具，同时注册 @vitejs/plugin-vue + plugin-react |
+| **TypeScript**             | 5.5  | 全链路类型安全                                     |
+| **Vue Router**             | 4.x  | SPA 路由                                      |
+| **Pinia**                  | 2.x  | 状态管理（书籍、用户、筛选）                              |
+| **Axios**                  | 1.x  | HTTP 请求（含 JWT 拦截器）                          |
+| **ECharts**                | 5.x  | React 图表组件的底层绑定                             |
+| **echarts-for-react**      | 3.x  | React 封装 ECharts                            |
+| **Tailwind CSS**           | 3.x  | 实用优先 CSS                                    |
+| **Vitest**                 | 1.x  | 测试运行器（同时支持 Vue 和 React 测试）                  |
+| **@vue/test-utils**        | 2.x  | Vue 组件测试                                    |
+| **@testing-library/react** | 14.x | React 组件测试                                  |
+| **jsdom**                  | 24.x | 测试时的 DOM 模拟                                 |
 
 ### 3.2 后端
 
-| 技术 | 版本 | 用途 |
-|---|---|---|
-| **Node.js** | 20 LTS | 运行时 |
-| **Express** | 4.x | Web 框架 |
-| **TypeScript** | 5.x | 后端类型安全，ts-node 运行 |
-| **better-sqlite3** | 11.x | SQLite 同步驱动，速度极快 |
-| **bcryptjs** | 2.x | 密码哈希（跨平台无原生依赖） |
-| **jsonwebtoken** | 9.x | JWT 签发与验证 |
-| **cors** | 2.x | 跨域中间件 |
-| **morgan** | 1.x | 请求日志 |
+| 技术                 | 版本     | 用途                |
+| ------------------ | ------ | ----------------- |
+| **Node.js**        | 20 LTS | 运行时               |
+| **Express**        | 4.x    | Web 框架            |
+| **TypeScript**     | 5.x    | 后端类型安全，ts-node 运行 |
+| **better-sqlite3** | 11.x   | SQLite 同步驱动，速度极快  |
+| **bcryptjs**       | 2.x    | 密码哈希（跨平台无原生依赖）    |
+| **jsonwebtoken**   | 9.x    | JWT 签发与验证         |
+| **cors**           | 2.x    | 跨域中间件             |
+| **morgan**         | 1.x    | 请求日志              |
 
 ### 3.3 部署
 
-| 层 | 平台 | 价格 | 国内速度 | 说明 |
-|---|---|---|---|---|
-| **前端** | **Gitee Pages** | 免费 | ⚡⚡⚡ 50ms | 静态托管，需实名认证 |
-| **后端** | **Zeabur** | 免费 1 实例 | ⚡⚡⚡ 100ms | Node.js 服务，GitHub 一键部署 |
+| 层      | 平台              | 价格      | 国内速度      | 说明                     |
+| ------ | --------------- | ------- | --------- | ---------------------- |
+| **前端** | **Gitee Pages** | 免费      | ⚡⚡⚡ 50ms  | 静态托管，需实名认证             |
+| **后端** | **Zeabur**      | 免费 1 实例 | ⚡⚡⚡ 100ms | Node.js 服务，GitHub 一键部署 |
 
 ### 3.4 跨框架集成方案（重点）
 
@@ -294,12 +294,13 @@ onMounted(async () => {
 ```
 
 **为什么选 Web Component 而非直接挂 DOM？**
+
 - ✅ 零框架耦合，Vue/React 生命周期互不干扰
 - ✅ 可以用 Vite 原生 `customElements` 模式编译
 - ✅ 符合"微组件集成"课程要求的"微组件"定义
 - ✅ 可独立测试 React 组件（用 @testing-library/react）
 
----
+***
 
 ## 💻 4. 功能实现
 
@@ -490,31 +491,31 @@ router.beforeEach((to) => {
 标签：前端 / 后端 / 经典 / 必读
 ```
 
----
+***
 
 ## 🧪 5. 测试方案
 
 ### 5.1 测试策略
 
-| 层级 | 工具 | 测试对象 | 目标 |
-|---|---|---|---|
-| **单元测试** | Vitest | Pinia store · API 封装 | 逻辑分支全覆盖 |
-| **组件测试（Vue）** | Vitest + @vue/test-utils | BookCard · ProgressBar | Props / 事件 / 边界 |
-| **组件测试（React）** | Vitest + @testing-library/react | StatsChart | 渲染 / 空数据 / 错误态 |
-| **集成测试** | Vitest supertest | Express API | CRUD 端到端 |
+| 层级              | 工具                              | 测试对象                   | 目标              |
+| --------------- | ------------------------------- | ---------------------- | --------------- |
+| **单元测试**        | Vitest                          | Pinia store · API 封装   | 逻辑分支全覆盖         |
+| **组件测试（Vue）**   | Vitest + @vue/test-utils        | BookCard · ProgressBar | Props / 事件 / 边界 |
+| **组件测试（React）** | Vitest + @testing-library/react | StatsChart             | 渲染 / 空数据 / 错误态  |
+| **集成测试**        | Vitest supertest                | Express API            | CRUD 端到端        |
 
 ### 5.2 用例清单
 
-| # | 文件 | 用例数 | 内容 |
-|---|---|---|---|
-| 1 | `BookCard.spec.ts` | 5 | 正确渲染 props / 点击 emit / tags 为空隐藏 / 进度 0% 显示 0% / 长标题截断 |
-| 2 | `ProgressBar.spec.ts` | 4 | 0% 渲染 0 / 50% 半满 / 100% 全满 / 超出范围 clamp 到 100 |
-| 3 | `StatsChart.spec.tsx` | 4 | 数据渲染 / loading 不崩溃 / 空数据显示提示 / 错误态显示 |
-| 4 | `stores/books.spec.ts` | 5 | 初始为空 / add 后 length++ / remove 后 length-- / 按 category filter / 按 status filter |
-| 5 | `stores/user.spec.ts` | 3 | 初始无 token / login 设置 token / logout 清除 token |
-| 6 | `api/books.spec.ts` | 4 | 成功返回 / 401 时跳 login / 网络错误处理 / 空列表 |
-| 7 | `server/__tests__/books.test.ts` | 5 | GET /books 返回列表 / POST 新建 / PUT 更新 / DELETE 删除 / 未登录 401 |
-| **合计** | — | **30 个** | **核心组件覆盖率 ~100%，全项目覆盖率 ≥ 60%** |
+| #      | 文件                               | 用例数      | 内容                                                                              |
+| ------ | -------------------------------- | -------- | ------------------------------------------------------------------------------- |
+| 1      | `BookCard.spec.ts`               | 5        | 正确渲染 props / 点击 emit / tags 为空隐藏 / 进度 0% 显示 0% / 长标题截断                          |
+| 2      | `ProgressBar.spec.ts`            | 4        | 0% 渲染 0 / 50% 半满 / 100% 全满 / 超出范围 clamp 到 100                                   |
+| 3      | `StatsChart.spec.tsx`            | 4        | 数据渲染 / loading 不崩溃 / 空数据显示提示 / 错误态显示                                            |
+| 4      | `stores/books.spec.ts`           | 5        | 初始为空 / add 后 length++ / remove 后 length-- / 按 category filter / 按 status filter |
+| 5      | `stores/user.spec.ts`            | 3        | 初始无 token / login 设置 token / logout 清除 token                                    |
+| 6      | `api/books.spec.ts`              | 4        | 成功返回 / 401 时跳 login / 网络错误处理 / 空列表                                              |
+| 7      | `server/__tests__/books.test.ts` | 5        | GET /books 返回列表 / POST 新建 / PUT 更新 / DELETE 删除 / 未登录 401                        |
+| **合计** | —                                | **30 个** | **核心组件覆盖率 \~100%，全项目覆盖率 ≥ 60%**                                                 |
 
 ### 5.3 运行方式
 
@@ -552,7 +553,7 @@ npm run test:all                      # 根目录脚本
  Lines      : 66.10%
 ```
 
----
+***
 
 ## 🚀 6. 部署说明
 
@@ -627,62 +628,62 @@ cd client && npm run dev    # Vite dev server → http://localhost:5173
 }
 ```
 
----
+***
 
 ## 📅 7. 开发计划
 
-| 阶段 | 内容 | 预计耗时 |
-|---|---|---|
-| **P1 · 脚手架** | Vite + Vue + React 双插件、Express + SQLite 初始化、目录骨架 | 1 天 |
-| **P2 · 后端 API** | 注册/登录 JWT、books CRUD、sessions、stats 接口 | 2 天 |
-| **P3 · 前端 Vue** | 登录页、书籍列表/详情/表单、Pinia store、路由守卫 | 3 天 |
-| **P4 · React 图表** | ECharts 组件、Web Component 封装、嵌入 Stats.vue | 1 天 |
-| **P5 · 测试** | Vitest 配置 + 30 个用例 + 覆盖率 ≥ 60% | 2 天 |
-| **P6 · 部署** | SQLite 生产数据、Gitee Pages、Zeabur、跨域调通 | 1 天 |
-| **P7 · 文档 + 视频** | 课程设计文档 ≥ 15 页、2 分钟演示视频 | 2 天 |
-| **合计** | — | **12 天** |
+| 阶段                | 内容                                               | 预计耗时     |
+| ----------------- | ------------------------------------------------ | -------- |
+| **P1 · 脚手架**      | Vite + Vue + React 双插件、Express + SQLite 初始化、目录骨架 | 1 天      |
+| **P2 · 后端 API**   | 注册/登录 JWT、books CRUD、sessions、stats 接口           | 2 天      |
+| **P3 · 前端 Vue**   | 登录页、书籍列表/详情/表单、Pinia store、路由守卫                  | 3 天      |
+| **P4 · React 图表** | ECharts 组件、Web Component 封装、嵌入 Stats.vue         | 1 天      |
+| **P5 · 测试**       | Vitest 配置 + 30 个用例 + 覆盖率 ≥ 60%                   | 2 天      |
+| **P6 · 部署**       | SQLite 生产数据、Gitee Pages、Zeabur、跨域调通              | 1 天      |
+| **P7 · 文档 + 视频**  | 课程设计文档 ≥ 15 页、2 分钟演示视频                           | 2 天      |
+| **合计**            | —                                                | **12 天** |
 
 > 1月19日截止，当前（12月21日）开工时间充裕，按计划走完全够。
 
----
+***
 
 ## 🎓 8. 课程亮点总结
 
-| 亮点 | 说明 |
-|---|---|
-| ✨ **跨框架微组件** | Vue3 主应用通过 Web Component 嵌入 React+ECharts 图表组件，两套测试框架并存，完全满足"微组件集成"要求 |
-| ✨ **双框架测试** | Vitest 同时跑 Vue 组件（@vue/test-utils）和 React 组件（@testing-library/react），统一覆盖率报告 |
-| ✨ **零配置数据库** | SQLite + better-sqlite3，无需 MySQL 安装，git 仓库自带 data.db，克隆即跑 |
-| ✨ **国内极速部署** | Gitee Pages 前端 + Zeabur 后端，朋友访问 100ms 级别 |
-| ✨ **TypeScript 全链路** | 前端 vue-tsc + 后端 ts-node，开发期类型安全 |
+| 亮点                   | 说明                                                                           |
+| -------------------- | ---------------------------------------------------------------------------- |
+| ✨ **跨框架微组件**         | Vue3 主应用通过 Web Component 嵌入 React+ECharts 图表组件，两套测试框架并存，完全满足"微组件集成"要求        |
+| ✨ **双框架测试**          | Vitest 同时跑 Vue 组件（@vue/test-utils）和 React 组件（@testing-library/react），统一覆盖率报告 |
+| ✨ **零配置数据库**         | SQLite + better-sqlite3，无需 MySQL 安装，git 仓库自带 data.db，克隆即跑                    |
+| ✨ **国内极速部署**         | Gitee Pages 前端 + Zeabur 后端，朋友访问 100ms 级别                                     |
+| ✨ **TypeScript 全链路** | 前端 vue-tsc + 后端 ts-node，开发期类型安全                                              |
 
----
+***
 
 ## 🔗 9. 提交清单（1月19日截止）
 
-| 项 | 位置 | 说明 |
-|---|---|---|
-| ✅ 源码（前后端） | GitHub + Gitee 公有仓库 | server/ + client/ 完整 |
-| ✅ 课程设计文档 | 仓库 `/docs/design.md` 或 Word | ≥ 15 页，软件工程规范 |
-| ✅ 演示视频 | 仓库 `/docs/demo.mp4` | 约 2 分钟 |
-| ✅ 在线部署地址 | README 顶部 | Gitee Pages + Zeabur |
-| ✅ 测试覆盖率报告 | 仓库 `/docs/coverage.html` | Vitest 产出 |
+| 项         | 位置                          | 说明                   |
+| --------- | --------------------------- | -------------------- |
+| ✅ 源码（前后端） | GitHub + Gitee 公有仓库         | server/ + client/ 完整 |
+| ✅ 课程设计文档  | 仓库 `/docs/design.md` 或 Word | ≥ 15 页，软件工程规范        |
+| ✅ 演示视频    | 仓库 `/docs/demo.mp4`         | 约 2 分钟               |
+| ✅ 在线部署地址  | README 顶部                   | Gitee Pages + Zeabur |
+| ✅ 测试覆盖率报告 | 仓库 `/docs/coverage.html`    | Vitest 产出            |
 
----
+***
 
 ## 📞 10. 常见问题
 
-**Q: 为什么不用 Spring Boot + MySQL？**  
+**Q: 为什么不用 Spring Boot + MySQL？**\
 A: 可以，如果你更熟 Java。本方案选 Express 是因为跨框架微组件集成在同类型 JavaScript 生态中更顺滑。如果要换，后端重写成 Spring Boot 即可，前端零改动。
 
-**Q: SQLite 能上生产吗？**  
+**Q: SQLite 能上生产吗？**\
 A: 能。better-sqlite3 是 WAL 模式，支持并发读，单写。对于个人项目（日活 < 1000）完全够用。
 
-**Q: Vite 同时注册 plugin-vue 和 plugin-react 冲突吗？**  
+**Q: Vite 同时注册 plugin-vue 和 plugin-react 冲突吗？**\
 A: 不冲突，Vite 支持多框架混合。只要文件后缀 .vue / .tsx 正确，两个插件各司其职。
 
-**Q: Web Component 里 React 组件的状态变化 Vue 能感知吗？**  
+**Q: Web Component 里 React 组件的状态变化 Vue 能感知吗？**\
 A: 通过 customEvents 派发。React 组件 emit 事件，Vue 侧 `@change="handler"` 监听，和普通 Vue 组件事件用法一致。
 
-**Q: 后端 Zeabur 免费额度多少？**  
+**Q: 后端 Zeabur 免费额度多少？**\
 A: 1 个常驻实例 + 500m CPU + 1GB 内存，够跑 Express + SQLite。15 分钟无请求不会休眠（区别于 Render 免费版）。

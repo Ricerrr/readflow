@@ -4,8 +4,8 @@ import react from '@vitejs/plugin-react'
 import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
-  // Gitee Pages 子路径部署时改为 '/readflow/'，本地默认 '/'
-  base: process.env.VITE_BASE || '/',
+  // Gitee Pages 子路径部署
+  base: process.env.VITE_BASE || '/readflow/',
   plugins: [vue(), react()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
