@@ -2,7 +2,7 @@
 
 > 课程设计项目 · Vue3 + React 跨框架 + Express + SQLite\
 > 截止日期：2026-01-19\
-> 人机协作说明见 [`docs/AI使用说明.md`](docs/AI使用说明.md)
+> 人机协作说明见 [`AI使用说明.md`](AI使用说明.md)
 
 ***
 
