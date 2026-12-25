@@ -372,21 +372,22 @@ cd client && npm install && npm run dev     # http://localhost:5173
 
 Vite 代理 `/api` → `localhost:3001`。
 
-### 6.2 前端部署（Gitee Pages）
+### 6.2 前端部署（Vercel）
 
-1. 设置 `VITE_BASE=/readflow/` 后构建：`npm run build`
-2. 产物在 `client/dist/`
-3. Push 到 Gitee 仓库
-4. 仓库设置 → Pages → 选择分支/目录 → 启动
-5. 访问 `https://<用户名>.gitee.io/readflow/`
+1. Vercel 导入 GitHub 仓库 `Ricerrr/readflow`，Root Directory 设为 `client`
+2. 构建命令 `npm run build`，输出目录 `dist`
+3. `client/vercel.json` 配置重写规则，所有路径回退到 `index.html`，支持 SPA 路由刷新
+4. 生产环境 API 指向 Render 后端（`client/src/api/request.ts`）
+5. 访问 https://readflow-3ns2.vercel.app
 
-### 6.3 后端部署（Zeabur）
+### 6.3 后端部署（Render）
 
-1. 从 GitHub 导入仓库，Root Dir 设为 `server`
+1. 从 GitHub 导入仓库，Root Directory 设为 `server`
 2. Build: `npm install`，Start: `npx tsx src/index.ts`
 3. 配置环境变量 `JWT_SECRET`
-4. 获得 `https://readflow.zeabur.app`
-5. 前端 `VITE_API_BASE` 指向该地址
+4. 获得 https://readflow-i9k9.onrender.com
+5. 免费实例首次请求约 20 秒冷启动，前端超时设为 30 秒并自动重试一次
+6. 代码同步推送至 Gitee：https://gitee.com/CZhengJie/readflow
 
 ### 6.4 数据持久化
 
@@ -406,7 +407,7 @@ Zeabur 默认文件系统临时性，生产环境建议挂载持久卷或将 `DB
 | TypeScript | ✅ 全链路 |
 | 测试覆盖率 ≥ 50% | ✅ 31 个用例 |
 | 数据库 | ✅ SQLite |
-| 部署运行 | ✅ Gitee Pages + Zeabur |
+| 部署运行 | ✅ Vercel 前端 + Render 后端 |
 
 ### 7.2 亮点总结
 

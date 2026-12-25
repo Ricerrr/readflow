@@ -16,10 +16,10 @@
 | 2   | TypeScript         | 前端 tsconfig.json · 后端 tsconfig.json · 全链路 TS                            | ✅        |
 | 2+  | **组件测试率 ≥ 50%**    | Vitest + @vue/test-utils + @testing-library/react，核心组件 100% 覆盖，整体 ≥ 60% | ✅ 亮koyeb |
 | 2++ | 带数据库               | SQLite（better-sqlite3）嵌入式关系型数据库                                         | ✅        |
-| 3   | 部署运行               | 前端 Gitee Pages（国内飞快）· 后端 Zeabur Node.js 服务                              | ✅        |
-| 3+  | 2 分钟演示视频           | 仓库 `/docs/demo.mp4`                                                     | ⏳ 部署后录制  |
+| 3   | 部署运行               | 前端 Vercel：https://readflow-3ns2.vercel.app · 后端 Render：https://readflow-i9k9.onrender.com | ✅ 已上线 |
+| 3+  | 2 分钟演示视频           | 仓库 `/docs/demo.mp4`                                                     | ⏳ 待录制  |
 | 4   | 文档 ≥ 15 页          | 需求 / 设计 / 技术选型 / 实现 / 测试 / 部署 六大章节                                      | ✅ 本文件    |
-| 4+  | 1月19日前 · 公有 Git 仓库 | GitHub + Gitee 双平台均设为 Public                                            | ⏳ 截止前提交  |
+| 4+  | 1月19日前 · 公有 Git 仓库 | GitHub（Ricerrr/readflow）+ Gitee（CZhengJie/readflow）双平台均 Public            | ✅ 已推送   |
 
 ***
 
@@ -557,50 +557,29 @@ npm run test:all                      # 根目录脚本
 
 ## 🚀 6. 部署说明
 
-### 6.1 前端：Gitee Pages
+### 6.1 前端：Vercel
 
-```bash
-# 1. 改 vite.config.ts 的 base（Gitee Pages 子路径部署必须）
-export default defineConfig({
-  base: '/readflow/',  // ← 仓库名
-  plugins: [vue(), react()],
-})
+- 线上地址：https://readflow-3ns2.vercel.app
+- Vercel 导入 GitHub 仓库 `Ricerrr/readflow`，Root Directory 设为 `client`，框架预设 Vite
+- 构建命令 `npm run build`，输出目录 `dist`
+- `client/vercel.json` 配置 SPA 重写规则，避免 `/books/:id/read` 等路由直接刷新 404
+- 生产环境 API 地址在 `client/src/api/request.ts` 中指向 Render 后端
 
-# 2. 构建
-cd client && npm run build
-# 产物在 client/dist/
+### 6.2 后端：Render
 
-# 3. Git push 到 Gitee
-git remote add gitee git@gitee.com:CZhengJie/readflow.git
-git push gitee main
+- 线上地址：https://readflow-i9k9.onrender.com
+- 从 GitHub 导入仓库，Root Directory 设为 `server`
+- Build Command：`npm install`，Start Command：`npx tsx src/index.ts`
+- 环境变量配置 `JWT_SECRET`
+- Render 免费实例会休眠，首次请求约 20 秒冷启动，前端已设 30 秒超时并自动重试
 
-# 4. Gitee 网页操作
-#    仓库 → 设置 → Pages → 选 master 根目录 → 启动
-#    给你：https://CZhengJie.gitee.io/readflow/
-```
+### 6.3 代码仓库（双平台）
 
-### 6.2 后端：Zeabur
+- GitHub：https://github.com/Ricerrr/readflow
+- Gitee：https://gitee.com/CZhengJie/readflow
+- 两个仓库保持同步，`main` 分支均为最新代码
 
-```
-# 1. 在 server/ 下创建 Zeaburfile（可选，Zeabur 会自动识别 package.json）
-{
-  "entry": "src/index.ts",
-  "buildCommand": "npm install",
-  "startCommand": "npx tsx src/index.ts"
-}
-
-# 2. Zeabur 网页操作
-#    Dashboard → New Service → 从 GitHub 部署 → 选 readflow 仓库
-#    Root Dir: server
-#    Build: npm install
-#    Start:  npx tsx src/index.ts
-#    部署 → 拿到 https://readflow.zeabur.app
-
-# 3. 改前端 API baseURL（已在 vite.config.ts / .env 处理）
-#    client/src/api/request.ts 里 PROD 环境指向 Zeabur 地址
-```
-
-### 6.3 本地开发
+### 6.4 本地开发
 
 ```bash
 # 终端 1：后端
@@ -611,7 +590,7 @@ cd client && npm run dev    # Vite dev server → http://localhost:5173
 # 自动代理 /api → localhost:3001
 ```
 
-### 6.4 一键脚本（根目录）
+### 6.5 一键脚本（根目录）
 
 ```jsonc
 // package.json（根目录）
@@ -663,11 +642,11 @@ cd client && npm run dev    # Vite dev server → http://localhost:5173
 
 | 项         | 位置                          | 说明                   |
 | --------- | --------------------------- | -------------------- |
-| ✅ 源码（前后端） | GitHub + Gitee 公有仓库         | server/ + client/ 完整 |
-| ✅ 课程设计文档  | 仓库 `/docs/design.md` 或 Word | ≥ 15 页，软件工程规范        |
-| ✅ 演示视频    | 仓库 `/docs/demo.mp4`         | 约 2 分钟               |
-| ✅ 在线部署地址  | README 顶部                   | Gitee Pages + Zeabur |
-| ✅ 测试覆盖率报告 | 仓库 `/docs/coverage.html`    | Vitest 产出            |
+| ✅ 源码（前后端） | [GitHub](https://github.com/Ricerrr/readflow) + [Gitee](https://gitee.com/CZhengJie/readflow) 公有仓库 | server/ + client/ 完整 |
+| ✅ 课程设计文档  | 仓库 `/docs/design.md` | ≥ 15 页，软件工程规范        |
+| ⏳ 演示视频    | 仓库 `/docs/demo.mp4`         | 待录制，约 2 分钟               |
+| ✅ 在线部署地址  | 前端 Vercel：https://readflow-3ns2.vercel.app · 后端 Render：https://readflow-i9k9.onrender.com | 已上线，可访问 |
+| ⏳ 测试覆盖率报告 | 仓库 `/docs/coverage.html`    | 待用 Vitest 生成            |
 
 ***
 
